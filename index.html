@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Óleo Medicinal | Adapta-Cann</title>
+  <style>
+    :root {
+      --bg: #f4f7f3;
+      --card: #ffffff;
+      --text: #1f2a24;
+      --muted: #6c766f;
+      --border: #dfe7df;
+      --accent: #174737;
+      --accent-2: #a8cdae;
+      --accent-light: #e9f3ea;
+      --danger: #9b2c2c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f4f7f3 0%, #edf3ed 100%);
+      color: var(--text);
+      padding: 32px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(31, 42, 36, 0.07);
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .result {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--accent-light);
+      border: 1px solid #d5e7d8;
+    }
+
+    .result span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result strong {
+      display: block;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+
+    button.secondary {
+      background: #eef3ef;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .header { align-items: flex-start; }
+      .logo { width: 68px; height: 68px; }
+      h1 { font-size: 24px; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .actions { display: none; }
+      .card, footer { box-shadow: none; }
+      .container { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="header">
+      <!-- Salve a imagem da logo na mesma pasta deste HTML com o nome: logo-adapta.png -->
+      <img class="logo" src="logo-adapta.png" alt="Logo Adapta-Cann" />
+      <div>
+        <h1>Calculadora de Óleo Medicinal</h1>
+        <p class="subtitle">
+          Ferramenta de apoio para estimar dose em mg e duração do frasco a partir do óleo selecionado e da quantidade de gotas prescritas por dia.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Dados do produto e da prescrição</h2>
+
+        <div class="field">
+          <label for="produto">Óleo selecionado</label>
+          <select id="produto">
+            <option value="450">Óleo 450 mg — 15 mg/ml — 0,75 mg/gota</option>
+            <option value="900" selected>Óleo 900 mg — 30 mg/ml — 1,5 mg/gota</option>
+            <option value="1500">Óleo 1500 mg — 50 mg/ml — 2,5 mg/gota</option>
+            <option value="3000">Óleo 3000 mg — 100 mg/ml — 5 mg/gota</option>
+            <option value="6000">Óleo 6000 mg — 200 mg/ml — 10 mg/gota</option>
+          </select>
+          <div class="hint">Cálculo baseado em frasco de 30 ml e referência de 20 gotas/ml.</div>
+        </div>
+
+        <div class="field">
+          <label for="gotasDia">Gotas prescritas por dia</label>
+          <input id="gotasDia" type="number" min="0" step="0.1" value="15" />
+        </div>
+
+        <div class="field">
+          <label for="tomadas">Tomadas por dia</label>
+          <input id="tomadas" type="number" min="1" step="1" value="2" />
+          <div class="hint">Exemplo: 2 tomadas/dia divide as gotas diárias em manhã e noite.</div>
+        </div>
+
+        <div class="actions">
+          <button onclick="window.print()">Imprimir</button>
+          <button class="secondary" onclick="resetar()">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Resultados estimados</h2>
+        <div class="results">
+          <div class="result">
+            <span>Total no frasco</span>
+            <strong id="totalMg">-</strong>
+          </div>
+
+          <div class="result">
+            <span>Concentração</span>
+            <strong id="concentracao">-</strong>
+          </div>
+
+          <div class="result">
+            <span>Dose por gota</span>
+            <strong id="mgPorGota">-</strong>
+          </div>
+
+          <div class="result">
+            <span>Dose diária estimada</span>
+            <strong id="doseDiaMg">-</strong>
+          </div>
+
+          <div class="result">
+            <span>Gotas por tomada</span>
+            <strong id="gotasTomada">-</strong>
+          </div>
+
+          <div class="result">
+            <span>Duração estimada do frasco</span>
+            <strong id="duracao">-</strong>
+          </div>
+        </div>
+
+        <p class="note">
+          Esta ferramenta não sugere dose nem substitui prescrição médica. Ela apenas converte a quantidade de gotas informada em estimativas de mg e duração do frasco. A quantidade de gotas por ml pode variar conforme viscosidade, conta-gotas e técnica de administração.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Associação ADAPTA-CANN</strong> – Associação de defesa e apoio aos pacientes em tratamento com cannabis - CNPJ nº 54.851.459/0001-28<br />
+      AV DOM LUIS, N 300 LJ 256 MEIRELES – Fortaleza/CE – CEP 60160-196 · email: contato@adaptacann.com.br<br />
+      www.adaptacann.com.br
+    </footer>
+  </main>
+
+  <script>
+    const produtos = {
+      450:  { totalMg: 450,  volumeMl: 30, mgMl: 15,  mgGota: 0.75 },
+      900:  { totalMg: 900,  volumeMl: 30, mgMl: 30,  mgGota: 1.5 },
+      1500: { totalMg: 1500, volumeMl: 30, mgMl: 50,  mgGota: 2.5 },
+      3000: { totalMg: 3000, volumeMl: 30, mgMl: 100, mgGota: 5 },
+      6000: { totalMg: 6000, volumeMl: 30, mgMl: 200, mgGota: 10 },
+    };
+
+    const campos = ["produto", "gotasDia", "tomadas"];
+
+    function numero(id) {
+      return Number(document.getElementById(id).value || 0);
+    }
+
+    function formatar(valor, casas = 2) {
+      if (!Number.isFinite(valor) || valor < 0) return "-";
+      return valor.toLocaleString("pt-BR", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: casas,
+      });
+    }
+
+    function calcular() {
+      const produtoId = document.getElementById("produto").value;
+      const produto = produtos[produtoId];
+      const gotasDia = numero("gotasDia");
+      const tomadas = Math.max(numero("tomadas"), 1);
+
+      const totalGotasFrasco = produto.volumeMl * 20;
+      const doseDiaMg = gotasDia * produto.mgGota;
+      const gotasTomada = gotasDia / tomadas;
+      const duracao = gotasDia > 0 ? totalGotasFrasco / gotasDia : 0;
+
+      document.getElementById("totalMg").textContent = `${formatar(produto.totalMg)} mg`;
+      document.getElementById("concentracao").textContent = `${formatar(produto.mgMl, 2)} mg/ml`;
+      document.getElementById("mgPorGota").textContent = `${formatar(produto.mgGota, 3)} mg/gota`;
+      document.getElementById("doseDiaMg").textContent = `${formatar(doseDiaMg, 2)} mg/dia`;
+      document.getElementById("gotasTomada").textContent = `${formatar(gotasTomada, 1)} gotas/tomada`;
+      document.getElementById("duracao").textContent = `${formatar(duracao, 1)} dias`;
+    }
+
+    function resetar() {
+      document.getElementById("produto").value = "900";
+      document.getElementById("gotasDia").value = 15;
+      document.getElementById("tomadas").value = 2;
+      calcular();
+    }
+
+    campos.forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcular);
+      document.getElementById(id).addEventListener("change", calcular);
+    });
+
+    calcular();
+  </script>
+</body>
